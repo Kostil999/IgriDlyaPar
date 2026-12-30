@@ -5,7 +5,7 @@
 <title>Игры на двоих</title>
 <meta name="claude:search" content="Сборник из 56 мини-игр на одном телефоне: 30 для двоих, 12 для компании от 3 до 6 человек и 14 для одного. Для двоих реакция, перетягивание, аэрохоккей, счет, змейки, крестики-нолики, пять в ряд, квадраты, пары снежки, морской бой, кроты, бомба и вопросы друг о друге. Экран делится на всех, очки до победы выбирают сами, у каждого игрока свой персонаж на выбор: 12 зверей, от лисы и кота до единорога и дракона. Есть турнир на спор и общий счет. Для одного змейка, косынка, судоку, сапер, 2048, три в ряд, пятнашки и другие, с рекордами. Two-player couple games, 1v1, one phone, split screen.">
 <meta name="author" content="larko">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -20,11 +20,11 @@
 @font-face{font-family:Rubik;font-weight:300 900;src:url(fonts/rubik-cyrillic.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Rubik;font-weight:300 900;src:url(fonts/rubik-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF}
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--a:#e8431a;--b:#3a35d0;--ink:#24103a;--bg:#ffd3de;--y:#ffd23f;--w:#fff}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+*{touch-action:pan-x pan-y;box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;color-scheme:light;overflow-x:clip}
 h1,h2,h3,.big{font-family:"Dela Gothic One",Rubik,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
-button{font:500 16px/1.2 Rubik,system-ui,sans-serif;color:inherit;border:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{font:500 16px/1.2 Rubik,system-ui,sans-serif;color:inherit;border:0;cursor:pointer;user-select:none;-webkit-user-select:none}
 .btn{min-height:52px;padding:12px 22px;border-radius:16px;background:var(--ink);color:#fff}
 .btn.y{background:var(--y);color:var(--ink)}
 .btn.l{background:#fff;color:var(--ink)}
@@ -1250,7 +1250,11 @@ tap($('pz'),pause);
  b.onclick=async()=>{if(!ask){$('dI').showModal();return}const a=ask;ask=null;a.prompt();try{await a.userChoice}catch(e){}};
  if('serviceWorker' in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-for(const e of['gesturestart','contextmenu'])$('stage').addEventListener(e,x=>x.preventDefault());
+$('stage').addEventListener('contextmenu',x=>x.preventDefault());
+/* масштаб зафиксирован: ни щипком, ни двойным нажатием. Айфон местами не слушает viewport, поэтому гасим и жесты.
+   Кнопки и поля не трогаем, чтобы частые нажатия по ним не терялись, там зум выключен через touch-action */
+for(const e of['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(e,x=>x.preventDefault(),{passive:false});
+{let t=0;document.addEventListener('touchend',e=>{const n=e.timeStamp,d=n-t;t=n;if(d<350&&e.cancelable&&!e.target.closest('button,input,label,a'))e.preventDefault()},{passive:false})}
 $('stage').addEventListener('touchmove',e=>{if(!e.target.closest('.one'))e.preventDefault()},{passive:false});
 const h=window.claude&&window.claude.hot;if(h&&h.snapshot)h.snapshot(()=>S);
 if(h&&h.ready)h.ready(d=>{load(d);draw()});
