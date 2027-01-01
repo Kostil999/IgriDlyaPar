@@ -132,6 +132,8 @@ dialog input[type=text]{width:100%;font:16px Rubik,system-ui,sans-serif;padding:
 .half{flex:1 1 50%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px 20px;text-align:center;color:#fff;background:var(--a);overflow:hidden}
 .half.p1{background:var(--b);transform:rotate(180deg)}
 .half{padding-bottom:calc(14px + var(--sb))}.half.p1{padding-bottom:calc(14px + var(--st))}
+/* слои игры не выходят за ее поле, поэтому пауза и итог всегда сверху */
+#play{isolation:isolate}
 #play.canvas{top:var(--st);bottom:var(--sb)}#hud.canvas{top:calc(50% + (var(--st) - var(--sb))/2)}
 .half .f{width:min(26vw,16vh,120px);display:block}
 .half .big{font-size:clamp(28px,9vw,46px)}
@@ -424,7 +426,7 @@ setInterval(()=>{const c=G,q=c&&MOOD[MM[cur]];if(!q||!S.mus||!c.run||c.over||!AC
 /* айфон включает звук только после касания */
 for(const e of['touchend','click'])addEventListener(e,()=>{if(S.snd||S.mus)try{ac()}catch(_){}},{capture:true,passive:true});
 const sndB=()=>`<div class="sndb">${[['snd','Звуки'],['mus','Музыка']].map(([k,t])=>`<button data-s="${k}" aria-pressed="${!!S[k]}"><svg viewBox="0 0 32 32" aria-hidden="true">${k=='snd'?'<path d="M5 12H10L17 6V26L10 20H5Z" fill="currentColor"/>'+(S[k]?'<path d="M21 11Q25 16 21 21M24.500 7.500Q31 16 24.500 24.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/>':'<path d="M22 12L30 20M30 12L22 20" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"/>'):'<path d="M12 23V7L25 4V20" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="8.500" cy="23" rx="4.500" ry="3.600" fill="currentColor"/><ellipse cx="21.500" cy="20" rx="4.500" ry="3.600" fill="currentColor"/>'+(S[k]?'':'<path d="M4 4L28 28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>')}</svg>${t}: ${S[k]?'вкл':'выкл'}</button>`).join('')}</div>`;
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-s]');if(b){const k=b.dataset.s;S[k]=!S[k];save();const p=b.closest('.sndb');p.outerHTML=sndB();sTick();return}if(e.target.closest&&e.target.closest('.card,.seg button,.chips button,.mid .btn.l,.one .btn.l'))sfx('click')});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.sndb [data-s]');if(b){const k=b.dataset.s;S[k]=!S[k];save();const p=b.closest('.sndb');p.outerHTML=sndB();sTick();return}if(e.target.closest&&e.target.closest('.card,.seg button,.chips button,.mid .btn.l,.one .btn.l'))sfx('click')});
 
 /* персонажи */
 const K='#24103a';
