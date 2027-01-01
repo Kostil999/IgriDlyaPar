@@ -1,0 +1,22 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "$room.matches(/^[0-9]{6}$/)",
+        ".write": "$room.matches(/^[0-9]{6}$/) && (!newData.exists() || newData.hasChild('h'))",
+        "h": { ".validate": "newData.isString() && newData.val().length < 400" },
+        "g": { ".validate": "newData.isString() && newData.val().length < 400" },
+        "th": { ".validate": "newData.isNumber()" },
+        "tg": { ".validate": "newData.isNumber()" },
+        "st": { ".validate": "newData.isString() && newData.val().length < 60000" },
+        "b": { ".validate": "newData.isString() && newData.val().length < 60000" },
+        "f": { ".validate": "newData.isString() && newData.val().length < 30000" },
+        "a": { "$n": { ".validate": "$n.matches(/^n[0-9]+$/) && newData.isString() && newData.val().length < 20000" } },
+        "d": { "$n": { ".validate": "$n.matches(/^n[0-9]+$/) && newData.isString() && newData.val().length < 8000" } },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
